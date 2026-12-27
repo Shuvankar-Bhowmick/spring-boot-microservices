@@ -1,0 +1,61 @@
+networks:
+  postgres_network:
+    driver: bridge
+
+services:
+  postgres:
+    container_name: postgres_container
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: shuvankar
+      POSTGRES_PASSWORD: shuvankar
+      POSTGRES_DB: ecomdb
+      PGDATA: /data/postgres
+      TZ: Asia/Kolkata
+    volumes:
+      - postgres_data:/data/postgres
+    ports:
+      - "5432:5432"
+    networks:
+      - postgres_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shuvankar -d shuvankar"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    container_name: pgadmin_container
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: pgadmin4@pgadmin.org
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    volumes:
+      - pgadmin:/var/lib/pgadmin
+    ports:
+      - "5433:80"
+    networks:
+      - postgres_network
+    restart: unless-stopped
+
+#  ecom-application:
+#    container_name: ecom_application_container
+#    build: .
+#    environment:
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ecomdb
+#      SPRING_DATASOURCE_USERNAME: shuvankar
+#      SPRING_DATASOURCE_PASSWORD: shuvankar
+#    ports:
+#      - "8080:8080"
+#    depends_on:
+#      postgres:
+#        condition: service_healthy
+#    networks:
+#      - postgres_network
+#    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  pgadmin:

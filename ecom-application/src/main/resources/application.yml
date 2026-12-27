@@ -1,12 +1,18 @@
 spring:
   application:
     name: ecom-application
-  h2:
-    console:
-      enabled: true
   datasource:
-    url: jdbc:h2:mem:test
+    url: jdbc:postgresql://localhost:5432/ecomdb
+    username: shuvankar
+    password: shuvankar
   jpa:
+    database: postgresql
     show-sql: true # shows the actual sql statements in the console
     hibernate:
-      ddl-auto: create #creates the database schema on application startup, delete it on shutdown
+      ddl-auto: update #updates the database schema on application startup.
+    database-platform: org.hibernate.dialect.PostgreSQLDialect # specifies the dialect to be used for different database windows.
+  #  h2:
+#    console:
+#      enabled: true
+#  datasource:
+#    url: jdbc:h2:mem:test
