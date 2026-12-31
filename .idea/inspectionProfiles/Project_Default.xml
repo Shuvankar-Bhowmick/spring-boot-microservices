@@ -1,0 +1,32 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="VulnerableLibrariesLocal" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="isIgnoringEnabled" value="true" />
+      <option name="ignoredModules">
+        <list>
+          <option value="order" />
+          <option value="order" />
+          <option value="order" />
+          <option value="order" />
+        </list>
+      </option>
+      <option name="ignoredPackages">
+        <list>
+          <option value="org.objenesis:objenesis:3.3" />
+          <option value="com.vaadin.external.google:android-json:0.0.20131108.vaadin1" />
+          <option value="tools.jackson.core:jackson-databind:3.1.9" />
+          <option value="tools.jackson.core:jackson-core:3.1.9" />
+        </list>
+      </option>
+      <option name="ignoredReasons">
+        <list>
+          <option value="Not exploitable" />
+          <option value="ignoring for dev work" />
+          <option value="Not exploitable" />
+          <option value="In progress" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

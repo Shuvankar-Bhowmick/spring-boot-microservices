@@ -11,7 +11,7 @@ public interface UserService {
 
     String addUser(UserRequestDto user);
 
-    Optional<UserResponseDto> getUserById(Long id);
+    Optional<UserResponseDto> getUserById(String id);
 
-    Optional<UserResponseDto> updateUserById(Long id, UserRequestDto user);
+    Optional<UserResponseDto> updateUserById(String id, UserRequestDto user);
 }

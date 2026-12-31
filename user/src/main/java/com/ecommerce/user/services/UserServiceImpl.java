@@ -45,12 +45,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Optional<UserResponseDto> getUserById(Long id) {
-        return userRepository.findById(id).map(this::mapToUserResponse);
+    public Optional<UserResponseDto> getUserById(String id) {
+        return userRepository.findById(String.valueOf(id)).map(this::mapToUserResponse);
     }
 
     @Override
-    public Optional<UserResponseDto> updateUserById(Long id, UserRequestDto user) {
+    public Optional<UserResponseDto> updateUserById(String id, UserRequestDto user) {
         if (id == null || user == null) {
             return Optional.empty();
         }

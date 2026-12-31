@@ -24,3 +24,8 @@ hs_err_pid*
 replay_pid*
 /Spring+Boot+Ecommerce+Microservices+Course.pdf
 /Apache+Kafka+Notes.pdf
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example

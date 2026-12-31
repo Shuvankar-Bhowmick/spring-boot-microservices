@@ -28,13 +28,6 @@ public class OrderServiceImpl implements OrderService {
             throw new IllegalArgumentException("User ID must not be blank");
         }
 
-        try {
-            Long.parseLong(userId);
-        } catch (NumberFormatException ex) {
-            throw new IllegalArgumentException("User ID must be a valid number", ex);
-        }
-
-
         /*// Fetch the user
         var user = userRepository.findById(parsedUserId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + userId));
